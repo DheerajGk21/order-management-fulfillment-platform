@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: product-service
+
+  datasource:
+    # DB_URL can override the local default; credentials must be supplied by the environment.
+    url: ${POSTGRES_DB_URL:jdbc:postgresql://localhost:5432/omfp}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      # Flyway owns schema changes; Hibernate checks mappings without creating or altering tables.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    # Apply versioned SQL migrations from classpath:db/migration at startup.
+    enabled: true
+
+server:
+  port: 8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Only expose the health endpoint over HTTP.
+        include: health

@@ -1,0 +1,1619 @@
+{
+  "info": {
+    "_postman_id": "caf172e1-947b-4c03-a6bc-1451ae651f2f",
+    "name": "product-service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "17189904"
+  },
+  "item": [
+    {
+      "name": "health-check",
+      "item": [
+        {
+          "name": "health-check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8081/actuator/health",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "actuator",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "api",
+      "item": [
+        {
+          "name": "v1",
+          "item": [
+            {
+              "name": "products",
+              "item": [
+                {
+                  "name": "crud",
+                  "item": [
+                    {
+                      "name": "create",
+                      "event": [
+                        {
+                          "listen": "test",
+                          "script": {
+                            "type": "text/javascript",
+                            "exec": [
+                              ""
+                            ]
+                          }
+                        }
+                      ],
+                      "request": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"sku\": \"{{testSku}}\",\n  \"name\": \"Ceramic Mug\",\n  \"description\": \"Blue, 350 ml mug\",\n  \"price\": 19.99\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/products",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "products"
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"sku\": \"{{testSku}}\",\n  \"name\": \"Ceramic Mug\",\n  \"description\": \"Blue, 350 ml mug\",\n  \"price\": 4234.437722898716\n}",
+                              "options": {
+                                "raw": {
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products"
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "*/*"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"id\": 6030,\n  \"sku\": \"MUG-001\",\n  \"name\": \"Ceramic Mug\",\n  \"description\": \"Blue, 350 ml mug\",\n  \"price\": 4234.437722898716,\n  \"createdAt\": \"1986-07-13T01:53:18.097Z\",\n  \"updatedAt\": \"2013-06-06T09:53:00.313Z\"\n}"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "get By Id",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/products/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "products",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "{{productId}}"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "250"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "*/*"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"id\": 6030,\n  \"sku\": \"string\",\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"price\": 4234.437722898716,\n  \"createdAt\": \"1986-07-13T01:53:18.097Z\",\n  \"updatedAt\": \"2013-06-06T09:53:00.313Z\"\n}"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "get All",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/products",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "products"
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products"
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "*/*"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "[\n  {\n    \"id\": 5536,\n    \"sku\": \"string\",\n    \"name\": \"string\",\n    \"description\": \"string\",\n    \"price\": 2711.1965394085514,\n    \"createdAt\": \"1985-10-23T13:39:30.389Z\",\n    \"updatedAt\": \"2013-05-09T07:01:48.136Z\"\n  },\n  {\n    \"id\": 9421,\n    \"sku\": \"string\",\n    \"name\": \"string\",\n    \"description\": \"string\",\n    \"price\": 2528.251139076755,\n    \"createdAt\": \"1990-08-19T11:11:48.580Z\",\n    \"updatedAt\": \"1999-06-26T04:29:31.728Z\"\n  }\n]"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "update",
+                      "request": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"sku\": \"{{testSku}}\",\n  \"name\": \"Postman Test Product Updated\",\n  \"description\": \"Updated from the Product Service Postman collection\",\n  \"price\": 24.50\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/products/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "products",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "{{productId}}"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "PUT",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"sku\": \"MUG-001\",\n  \"name\": \"Ceramic Mug\",\n  \"description\": \"Updated description\",\n  \"price\": 14.99\n}",
+                              "options": {
+                                "raw": {
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "250"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "*/*"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"id\": 6030,\n  \"sku\": \"string\",\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"price\": 4234.437722898716,\n  \"createdAt\": \"1986-07-13T01:53:18.097Z\",\n  \"updatedAt\": \"2013-06-06T09:53:00.313Z\"\n}"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "search",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/products/search?key={{searchKey}}",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "products",
+                            "search"
+                          ],
+                          "query": [
+                            {
+                              "key": "key",
+                              "value": "{{searchKey}}"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products/search?key=MUG",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products",
+                                "search"
+                              ],
+                              "query": [
+                                {
+                                  "key": "key",
+                                  "value": "MUG"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "*/*"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "[\n  {\n    \"id\": 5536,\n    \"sku\": \"string\",\n    \"name\": \"string\",\n    \"description\": \"string\",\n    \"price\": 2711.1965394085514,\n    \"createdAt\": \"1985-10-23T13:39:30.389Z\",\n    \"updatedAt\": \"2013-05-09T07:01:48.136Z\"\n  },\n  {\n    \"id\": 9421,\n    \"sku\": \"string\",\n    \"name\": \"string\",\n    \"description\": \"string\",\n    \"price\": 2528.251139076755,\n    \"createdAt\": \"1990-08-19T11:11:48.580Z\",\n    \"updatedAt\": \"1999-06-26T04:29:31.728Z\"\n  }\n]"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "delete",
+                      "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                          "raw": "{{baseUrl}}/api/v1/products/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "v1",
+                            "products",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "{{productId}}"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "DELETE",
+                            "header": [],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "250"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [],
+                          "cookie": [],
+                          "body": null
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "tests",
+                  "item": [
+                    {
+                      "name": "crud",
+                      "item": [
+                        {
+                          "name": "create",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Status is 201 Created\", function () {",
+                                  "  pm.response.to.have.status(201);",
+                                  "});",
+                                  "",
+                                  "const product = pm.response.json();",
+                                  "pm.expect(product.id).to.exist;",
+                                  "pm.environment.set(\"productId\", String(product.id));"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"sku\": \"{{testSku}}\",\n  \"name\": \"Postman Test Product\",\n  \"description\": \"Created from the Postman collection\",\n  \"price\": 19.99\n}",
+                              "options": {
+                                "raw": {
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products"
+                              ]
+                            }
+                          },
+                          "response": []
+                        },
+                        {
+                          "name": "get By Id",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Status is 200 OK\", function () {",
+                                  "  pm.response.to.have.status(200);",
+                                  "});",
+                                  "",
+                                  "pm.test(\"Returned product ID matches the created ID\", function () {",
+                                  "  pm.expect(String(pm.response.json().id))",
+                                  "    .to.eql(pm.environment.get(\"productId\"));",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "{{productId}}"
+                                }
+                              ]
+                            }
+                          },
+                          "response": []
+                        },
+                        {
+                          "name": "get All",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Status is 200 OK\", function () {",
+                                  "  pm.response.to.have.status(200);",
+                                  "});",
+                                  "",
+                                  "pm.test(\"Response is an array\", function () {",
+                                  "  pm.expect(pm.response.json()).to.be.an(\"array\");",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products"
+                              ]
+                            }
+                          },
+                          "response": []
+                        },
+                        {
+                          "name": "update",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Status is 200 OK\", function () {",
+                                  "  pm.response.to.have.status(200);",
+                                  "});",
+                                  "",
+                                  "pm.test(\"Name was updated\", function () {",
+                                  "  pm.expect(pm.response.json().name)",
+                                  "    .to.eql(\"Postman Test Product Updated\");",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "PUT",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"sku\": \"{{testSku}}\",\n  \"name\": \"Postman Test Product Updated\",\n  \"description\": \"Updated from the Postman collection\",\n  \"price\": 24.50\n}",
+                              "options": {
+                                "raw": {
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "{{productId}}"
+                                }
+                              ]
+                            }
+                          },
+                          "response": []
+                        },
+                        {
+                          "name": "search",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Status is 200 OK\", function () {",
+                                  "  pm.response.to.have.status(200);",
+                                  "});",
+                                  "",
+                                  "pm.test(\"Response is an array\", function () {",
+                                  "  pm.expect(pm.response.json()).to.be.an(\"array\");",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products/search?key={{searchKey}}",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products",
+                                "search"
+                              ],
+                              "query": [
+                                {
+                                  "key": "key",
+                                  "value": "{{searchKey}}"
+                                }
+                              ]
+                            }
+                          },
+                          "response": []
+                        },
+                        {
+                          "name": "delete",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Status is 204 No Content\", function () {",
+                                  "  pm.response.to.have.status(204);",
+                                  "});",
+                                  "",
+                                  "pm.test(\"Response body is empty\", function () {",
+                                  "  pm.expect(pm.response.text()).to.eql(\"\");",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "DELETE",
+                            "header": [],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "{{productId}}"
+                                }
+                              ]
+                            }
+                          },
+                          "response": []
+                        },
+                        {
+                          "name": "get By Id - after delete",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Deleted product returns 404\", function () {",
+                                  "  pm.response.to.have.status(404);",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "{{productId}}"
+                                }
+                              ]
+                            }
+                          },
+                          "response": []
+                        }
+                      ]
+                    },
+                    {
+                      "name": "invalid-requests",
+                      "item": [
+                        {
+                          "name": "blank-sku",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Status is 400 Bad Request\", function () {",
+                                  "  pm.response.to.have.status(400);",
+                                  "});",
+                                  "",
+                                  "pm.test(\"Response has validation details\", function () {",
+                                  "  const body = pm.response.json();",
+                                  "  pm.expect(body.detail).to.exist;",
+                                  "  pm.expect(body.errors).to.be.an(\"object\");",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"sku\": \"\",\n  \"name\": \"Valid Product Name\",\n  \"description\": \"Invalid request test\",\n  \"price\": 10.00\n}",
+                              "options": {
+                                "raw": {
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products"
+                              ]
+                            }
+                          },
+                          "response": []
+                        },
+                        {
+                          "name": "whitespace-in-name",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Status is 400 Bad Request\", function () {",
+                                  "  pm.response.to.have.status(400);",
+                                  "});",
+                                  "",
+                                  "pm.test(\"Response has validation details\", function () {",
+                                  "  const body = pm.response.json();",
+                                  "  pm.expect(body.detail).to.exist;",
+                                  "  pm.expect(body.errors).to.be.an(\"object\");",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"sku\": \"PM-INVALID-NAME\",\n  \"name\": \"   \",\n  \"description\": \"Invalid request test\",\n  \"price\": 10.00\n}",
+                              "options": {
+                                "raw": {
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products"
+                              ]
+                            }
+                          },
+                          "response": []
+                        },
+                        {
+                          "name": "missing-price",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Status is 400 Bad Request\", function () {",
+                                  "  pm.response.to.have.status(400);",
+                                  "});",
+                                  "",
+                                  "pm.test(\"Response has validation details\", function () {",
+                                  "  const body = pm.response.json();",
+                                  "  pm.expect(body.detail).to.exist;",
+                                  "  pm.expect(body.errors).to.be.an(\"object\");",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"sku\": \"PM-INVALID-PRICE\",\n  \"name\": \"Valid Product Name\",\n  \"description\": \"Invalid request test\"\n}",
+                              "options": {
+                                "raw": {
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products"
+                              ]
+                            }
+                          },
+                          "response": []
+                        },
+                        {
+                          "name": "negative-price",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Status is 400 Bad Request\", function () {",
+                                  "  pm.response.to.have.status(400);",
+                                  "});",
+                                  "",
+                                  "pm.test(\"Response has validation details\", function () {",
+                                  "  const body = pm.response.json();",
+                                  "  pm.expect(body.detail).to.exist;",
+                                  "  pm.expect(body.errors).to.be.an(\"object\");",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"sku\": \"PM-INVALID-NEGATIVE\",\n  \"name\": \"Valid Product Name\",\n  \"description\": \"Invalid request test\",\n  \"price\": -1\n}",
+                              "options": {
+                                "raw": {
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products"
+                              ]
+                            }
+                          },
+                          "response": []
+                        },
+                        {
+                          "name": "more-than-two-decimal-places",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Status is 400 Bad Request\", function () {",
+                                  "  pm.response.to.have.status(400);",
+                                  "});",
+                                  "",
+                                  "pm.test(\"Response has validation details\", function () {",
+                                  "  const body = pm.response.json();",
+                                  "  pm.expect(body.detail).to.exist;",
+                                  "  pm.expect(body.errors).to.be.an(\"object\");",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"sku\": \"PM-INVALID-NEGATIVE\",\n  \"name\": \"Valid Product Name\",\n  \"description\": \"Invalid request test\",\n  \"price\": -1\n}",
+                              "options": {
+                                "raw": {
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products"
+                              ]
+                            }
+                          },
+                          "response": []
+                        },
+                        {
+                          "name": "sku-longer-than-100-characters",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Status is 400 Bad Request\", function () {",
+                                  "  pm.response.to.have.status(400);",
+                                  "});",
+                                  "",
+                                  "pm.test(\"Response has validation details\", function () {",
+                                  "  const body = pm.response.json();",
+                                  "  pm.expect(body.detail).to.exist;",
+                                  "  pm.expect(body.errors).to.be.an(\"object\");",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"sku\": \"12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901\",\n  \"name\": \"Valid Product Name\",\n  \"description\": \"Invalid request test\",\n  \"price\": 10.00\n}",
+                              "options": {
+                                "raw": {
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products"
+                              ]
+                            }
+                          },
+                          "response": []
+                        },
+                        {
+                          "name": "blank-search-key",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Blank search key returns 400\", function () {",
+                                  "  pm.response.to.have.status(400);",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products/search?key=",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products",
+                                "search"
+                              ],
+                              "query": [
+                                {
+                                  "key": "key",
+                                  "value": ""
+                                }
+                              ]
+                            }
+                          },
+                          "response": []
+                        },
+                        {
+                          "name": "missing-search-key",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Missing search key returns 400\", function () {",
+                                  "  pm.response.to.have.status(400);",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products/search",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products",
+                                "search"
+                              ]
+                            }
+                          },
+                          "response": []
+                        },
+                        {
+                          "name": "malformed-json",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Status is 400 Bad Request\", function () {",
+                                  "  pm.response.to.have.status(400);",
+                                  "});",
+                                  "",
+                                  "pm.test(\"Response has validation details\", function () {",
+                                  "  const body = pm.response.json();",
+                                  "  pm.expect(body.detail).to.exist;",
+                                  "  pm.expect(body.errors).to.be.an(\"object\");",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"sku\": \"PM-MALFORMED\",\n  \"name\": \"Broken JSON\",\n  \"price\": 10.00,\n}",
+                              "options": {
+                                "raw": {
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products"
+                              ]
+                            }
+                          },
+                          "response": []
+                        }
+                      ]
+                    },
+                    {
+                      "name": "product-not-found",
+                      "item": [
+                        {
+                          "name": "missing-product",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Missing product GET returns 404\", function () {",
+                                  "  pm.response.to.have.status(404);",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "{{missingProductId}}"
+                                }
+                              ]
+                            }
+                          },
+                          "response": []
+                        },
+                        {
+                          "name": "update-missing-product",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Missing product PUT returns 404\", function () {",
+                                  "  pm.response.to.have.status(404);",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "PUT",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"sku\": \"PM-MISSING-UPDATE\",\n  \"name\": \"Should Not Be Created\",\n  \"description\": \"Testing update for nonexistent product\",\n  \"price\": 10.00\n}",
+                              "options": {
+                                "raw": {
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "{{missingProductId}}"
+                                }
+                              ]
+                            }
+                          },
+                          "response": []
+                        },
+                        {
+                          "name": "delete-missing-product",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Missing product DELETE returns 404\", function () {",
+                                  "  pm.response.to.have.status(404);",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "DELETE",
+                            "header": [],
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products/:id",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products",
+                                ":id"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "{{missingProductId}}"
+                                }
+                              ]
+                            }
+                          },
+                          "response": []
+                        }
+                      ]
+                    },
+                    {
+                      "name": "conflict-cases",
+                      "item": [
+                        {
+                          "name": "create",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Status is 201 Created\", function () {",
+                                  "  pm.response.to.have.status(201);",
+                                  "});",
+                                  "",
+                                  "const product = pm.response.json();",
+                                  "pm.expect(product.id).to.exist;",
+                                  "pm.environment.set(\"productId\", String(product.id));"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"sku\": \"{{testSku}}\",\n  \"name\": \"Postman Test Product\",\n  \"description\": \"Created from the Postman collection\",\n  \"price\": 19.99\n}",
+                              "options": {
+                                "raw": {
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products"
+                              ]
+                            }
+                          },
+                          "response": []
+                        },
+                        {
+                          "name": "conflict-same-id-create",
+                          "event": [
+                            {
+                              "listen": "test",
+                              "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                  "pm.test(\"Duplicate SKU returns 409\", function () {",
+                                  "  pm.response.to.have.status(409);",
+                                  "});"
+                                ]
+                              }
+                            }
+                          ],
+                          "request": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"sku\": \"{{testSku}}\",\n  \"name\": \"Duplicate SKU Product\",\n  \"description\": \"This should conflict with an existing SKU\",\n  \"price\": 5.00\n}",
+                              "options": {
+                                "raw": {
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/api/v1/products",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "api",
+                                "v1",
+                                "products"
+                              ]
+                            }
+                          },
+                          "response": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "productId",
+      "value": ""
+    },
+    {
+      "key": "missingProductId",
+      "value": ""
+    },
+    {
+      "key": "testSku",
+      "value": ""
+    },
+    {
+      "key": "searchKey",
+      "value": ""
+    }
+  ]
+}
