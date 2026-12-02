@@ -3,9 +3,11 @@ services:
     image: postgres:17
     container_name: omfp-postgres
     environment:
-      POSTGRES_USER: omfp_admin
-      POSTGRES_PASSWORD: omfp_password
-      POSTGRES_DB: omfp
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      TZ: Asia/Kolkata
+      PGTZ: Asia/Kolkata
     ports:
       - "5432:5432"
     volumes:
